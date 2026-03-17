@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DropMaster - Plataforma de Dropshipping</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Accessibility Toolbar -->
+    <div class="accessibility-toolbar" id="accessibilityToolbar">
+        <button class="accessibility-btn" onclick="toggleContrast()" title="Alto Contraste">
+            <i class="fas fa-adjust"></i>
+        </button>
+        <button class="accessibility-btn" onclick="increaseFont()" title="Aumentar Fonte">
+            <i class="fas fa-plus-circle"></i>
+        </button>
+        <button class="accessibility-btn" onclick="decreaseFont()" title="Diminuir Fonte">
+            <i class="fas fa-minus-circle"></i>
+        </button>
+        <button class="accessibility-btn" onclick="toggleReadableFont()" title="Fonte Legível">
+            <i class="fas fa-font"></i>
+        </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>Drop<span>Master</span></h1>
+            </div>
+            <div class="nav-search">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Buscar produtos..." autocomplete="off">
+                    <div class="suggestions-box" id="suggestionsBox"></div>
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            <div class="nav-icons">
+                <button class="cart-btn" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="user-btn" onclick="toggleUserMenu()">
+                    <i class="fas fa-user"></i>
+                </button>
+                <button class="dashboard-toggle" onclick="toggleDashboard()">
+                    <i class="fas fa-tachometer-alt"></i> ERP
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="main-container">
+        <!-- Customer Store View -->
+        <div id="customerView" class="customer-view active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h2>Descubra Produtos Incríveis</h2>
+                    <p>Os melhores produtos com entrega rápida e segura</p>
+                </div>
+            </section>
+
+            <!-- Categories -->
+            <section class="categories">
+                <h3>Categorias Populares</h3>
+                <div class="category-grid" id="categoryGrid">
+                    <!-- Categories will be loaded dynamically -->
+                </div>
+            </section>
+
+            <!-- Products Grid -->
+            <section class="products">
+                <h3>Produtos em Destaque</h3>
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be loaded dynamically -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Shopping Cart Sidebar -->
+        <div class="cart-sidebar" id="cartSidebar">
+            <div class="cart-header">
+                <h3>Seu Carrinho</h3>
+                <button class="close-cart" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be loaded dynamically -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">R$ 0,00</span>
+                </div>
+                <div class="payment-methods">
+                    <h4>Pagar com:</h4>
+                    <div class="payment-icons">
+                        <i class="fab fa-google-pay" title="Google Pay"></i>
+                        <i class="fab fa-apple-pay" title="Apple Pay"></i>
+                        <i class="fas fa-credit-card" title="Cartão de Crédito"></i>
+                        <i class="fas fa-barcode" title="Boleto"></i>
+                        <i class="fab fa-pix" title="PIX"></i>
+                    </div>
+                </div>
+                <button class="checkout-btn" onclick="checkout()">Finalizar Compra</button>
+            </div>
+        </div>
+
+        <!-- ERP Dashboard View -->
+        <div id="dashboardView" class="dashboard-view">
+            <div class="dashboard-container">
+                <!-- Sidebar -->
+                <div class="dashboard-sidebar">
+                    <div class="sidebar-header">
+                        <h3>DropMaster ERP</h3>
+                    </div>
+                    <ul class="sidebar-menu">
+                        <li class="active" onclick="switchDashboardTab('overview')">
+                            <i class="fas fa-chart-pie"></i> Visão Geral
+                        </li>
+                        <li onclick="switchDashboardTab('products')">
+                            <i class="fas fa-box"></i> Produtos
+                        </li>
+                        <li onclick="switchDashboardTab('orders')">
+                            <i class="fas fa-shopping-bag"></i> Pedidos
+                        </li>
+                        <li onclick="switchDashboardTab('suppliers')">
+                            <i class="fas fa-truck"></i> Fornecedores
+                        </li>
+                        <li onclick="switchDashboardTab('analytics')">
+                            <i class="fas fa-chart-line"></i> Análises
+                        </li>
+                        <li onclick="switchDashboardTab('settings')">
+                            <i class="fas fa-cog"></i> Configurações
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Main Content -->
+                <div class="dashboard-content">
+                    <!-- Overview Tab -->
+                    <div id="overviewTab" class="dashboard-tab active">
+                        <h2>Visão Geral</h2>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <i class="fas fa-dollar-sign"></i>
+                                <div class="stat-info">
+                                    <h4>Vendas Hoje</h4>
+                                    <p class="stat-value" id="todaySales">R$ 1.234,56</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-shopping-cart"></i>
+                                <div class="stat-info">
+                                    <h4>Pedidos</h4>
+                                    <p class="stat-value" id="totalOrders">45</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-users"></i>
+                                <div class="stat-info">
+                                    <h4>Clientes</h4>
+                                    <p class="stat-value" id="totalCustomers">128</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-box"></i>
+                                <div class="stat-info">
+                                    <h4>Produtos</h4>
+                                    <p class="stat-value" id="totalProducts">156</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Orders -->
+                        <div class="recent-orders">
+                            <h3>Pedidos Recentes</h3>
+                            <table class="orders-table">
+                                <thead>
+                                    <tr>
+                                        <th>Pedido</th>
+                                        <th>Cliente</th>
+                                        <th>Produtos</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentOrdersTable">
+                                    <!-- Will be populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Products Tab -->
+                    <div id="productsTab" class="dashboard-tab">
+                        <h2>Gerenciar Produtos</h2>
+                        <button class="btn-primary" onclick="showAddProductModal()">
+                            <i class="fas fa-plus"></i> Adicionar Produto
+                        </button>
+                        <div class="products-list">
+                            <table class="products-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Produto</th>
+                                        <th>Preço</th>
+                                        <th>Estoque</th>
+                                        <th>Fornecedor</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productsTableBody">
+                                    <!-- Will be populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Orders Tab -->
+                    <div id="ordersTab" class="dashboard-tab">
+                        <h2>Gerenciar Pedidos</h2>
+                        <div class="orders-filters">
+                            <select id="orderStatusFilter">
+                                <option value="all">Todos os status</option>
+                                <option value="pending">Pendente</option>
+                                <option value="processing">Processando</option>
+                                <option value="shipped">Enviado</option>
+                                <option value="delivered">Entregue</option>
+                            </select>
+                        </div>
+                        <div class="orders-list">
+                            <table class="orders-table">
+                                <thead>
+                                    <tr>
+                                        <th>Pedido</th>
+                                        <th>Data</th>
+                                        <th>Cliente</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ordersTableBody">
+                                    <!-- Will be populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Consent -->
+    <div class="cookie-consent" id="cookieConsent">
+        <p>Este site utiliza cookies para melhorar sua experiência. Ao continuar navegando, você concorda com nossa <a href="#">Política de Privacidade</a>.</p>
+        <button onclick="acceptCookies()">Aceitar</button>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
